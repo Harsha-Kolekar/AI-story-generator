@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Story Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-magic"></i>
+                <h1>AI Story Generator</h1>
+            </div>
+            <p class="subtitle">Create amazing stories with the power of AI</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="form-container">
+                    <h2>Tell Your Story</h2>
+                    
+                    <!-- Story Prompt -->
+                    <div class="input-group">
+                        <label for="prompt">Story Prompt</label>
+                        <textarea id="prompt" placeholder="Enter your story idea, characters, or setting..."></textarea>
+                    </div>
+
+                    <!-- Genre Selection -->
+                    <div class="input-group">
+                        <label for="genre">Genre</label>
+                        <select id="genre">
+                            <option value="">Select a genre</option>
+                            <option value="fantasy">Fantasy</option>
+                            <option value="sci-fi">Science Fiction</option>
+                            <option value="mystery">Mystery</option>
+                            <option value="romance">Romance</option>
+                            <option value="horror">Horror</option>
+                            <option value="adventure">Adventure</option>
+                            <option value="drama">Drama</option>
+                            <option value="comedy">Comedy</option>
+                            <option value="thriller">Thriller</option>
+                        </select>
+                    </div>
+
+                    <!-- Keywords -->
+                    <div class="input-group">
+                        <label for="keywords">Keywords (optional)</label>
+                        <input type="text" id="keywords" placeholder="Enter keywords separated by commas...">
+                    </div>
+
+                    <!-- Tone Selection -->
+                    <div class="input-group">
+                        <label for="tone">Tone</label>
+                        <select id="tone">
+                            <option value="neutral">Neutral</option>
+                            <option value="funny">Funny</option>
+                            <option value="serious">Serious</option>
+                            <option value="dark">Dark</option>
+                            <option value="lighthearted">Lighthearted</option>
+                            <option value="suspenseful">Suspenseful</option>
+                            <option value="romantic">Romantic</option>
+                            <option value="melancholic">Melancholic</option>
+                        </select>
+                    </div>
+
+                    <!-- Style Selection -->
+                    <div class="input-group">
+                        <label for="style">Writing Style</label>
+                        <select id="style">
+                            <option value="descriptive">Descriptive</option>
+                            <option value="dialogue-heavy">Dialogue Heavy</option>
+                            <option value="action-packed">Action Packed</option>
+                            <option value="poetic">Poetic</option>
+                            <option value="minimalist">Minimalist</option>
+                            <option value="classic">Classic</option>
+                            <option value="modern">Modern</option>
+                        </select>
+                    </div>
+
+                    <!-- Story Length -->
+                    <div class="input-group">
+                        <label for="length">Story Length</label>
+                        <select id="length">
+                            <option value="short">Short (200-400 words)</option>
+                            <option value="medium">Medium (400-800 words)</option>
+                            <option value="long">Long (800-1200 words)</option>
+                        </select>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button id="generateBtn" class="generate-btn">
+                        <i class="fas fa-magic"></i>
+                        Generate Story
+                    </button>
+                </div>
+            </section>
+
+            <!-- Output Section -->
+            <section class="output-section">
+                <div class="story-container">
+                    <div class="story-header">
+                        <h2>Your Generated Story</h2>
+                        <div class="story-actions">
+                            <button id="copyBtn" class="action-btn" title="Copy to clipboard">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <button id="downloadBtn" class="action-btn" title="Download as text file">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="storyOutput" class="story-output">
+                        <div class="placeholder">
+                            <i class="fas fa-book-open"></i>
+                            <p>Your AI-generated story will appear here...</p>
+                        </div>
+                    </div>
+                    
+                    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Generating your story...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 AI Story Generator. Powered by Google Gemini AI.</p>
+        </footer>
+    </div>
+
+    <!-- API Key Modal -->
+    <div id="apiKeyModal" class="modal">
+        <div class="modal-content">
+            <h3>API Key Required</h3>
+            <p>Please enter your Google Gemini API key to generate stories:</p>
+            <input type="password" id="apiKeyInput" placeholder="Enter your Gemini API key...">
+            <div class="modal-actions">
+                <button id="saveApiKey" class="btn-primary">Save</button>
+                <button id="cancelApiKey" class="btn-secondary">Cancel</button>
+            </div>
+            <p class="api-help">
+                <a href="https://makersuite.google.com/app/apikey" target="_blank">
+                    <i class="fas fa-external-link-alt"></i>
+                    Get your free API key here
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
